@@ -111,8 +111,8 @@ Edit 3 file di `app/Models/`:
 
 ## Step 5: Buat Seeder & Jalankan Migrasi
 1. Edit **`database/seeders/DatabaseSeeder.php`**:
-   - Gunakan `User::firstOrCreate()` untuk membuat akun Admin (`admin@example.com` / `password`) dan Pengaju (`user@example.com` / `password`).
-   - Buat contoh data `Submission`, `SubmissionLog`, dan file PDF dummy di `Storage::disk('public')` (hanya jika `Submission::count() === 0` agar aman dijalankan ulang).
+   - Gunakan `User::firstOrCreate()` untuk membuat akun Admin (`admin@example.com` / `password`) dan Pengaju (`user@example.com` / `password`, `siti@example.com` / `password`).
+   - Bagian data dummy `Submission`, `SubmissionLog`, dan file PDF contoh dikomentari (`/* ... */`) agar hanya akun user yang di-seed (dokumen diuji secara manual lewat aplikasi).
 2. Jalankan migrasi & seeder:
    ```bash
    php artisan migrate:fresh --seed
