@@ -54,7 +54,7 @@
                 <label for="applicant_file" class="block text-sm font-medium text-slate-700 mb-1">Upload Berkas <span class="text-rose-500">*</span></label>
                 <input type="file" id="applicant_file" name="applicant_file" required accept=".pdf,.doc,.docx,.jpg,.png"
                        class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 border border-slate-300 rounded-lg p-1.5">
-                <p class="text-xs text-slate-500 mt-1">Format yang didukung: PDF, DOC, DOCX, JPG, PNG. Maksimal 5 MB.</p>
+                <p class="text-xs text-slate-500 mt-1">Format yang didukung: PDF, DOC, DOCX, JPG, PNG. Maksimal 30 MB.</p>
                 @error('applicant_file')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror

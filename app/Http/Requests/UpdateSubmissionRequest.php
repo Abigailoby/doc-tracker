@@ -30,8 +30,8 @@ class UpdateSubmissionRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:2000'],
             'status' => ['required', Rule::in(array_keys(Submission::STATUS_META))],
             'admin_note' => ['nullable', 'string', 'max:2000'],
-            'applicant_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:5120'],
-            'reply_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:5120'],
+            'applicant_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:30720'],
+            'reply_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:30720'],
         ];
     }
 
@@ -48,9 +48,9 @@ class UpdateSubmissionRequest extends FormRequest
             'category.required' => 'Kategori dokumen wajib dipilih.',
             'status.required' => 'Status pengajuan wajib dipilih.',
             'applicant_file.mimes' => 'Format berkas pengaju harus PDF, DOC, DOCX, JPG, atau PNG.',
-            'applicant_file.max' => 'Ukuran berkas pengaju maksimal 5 MB.',
+            'applicant_file.max' => 'Ukuran berkas pengaju maksimal 30 MB.',
             'reply_file.mimes' => 'Format berkas balasan harus PDF, DOC, DOCX, JPG, atau PNG.',
-            'reply_file.max' => 'Ukuran berkas balasan maksimal 5 MB.',
+            'reply_file.max' => 'Ukuran berkas balasan maksimal 30 MB.',
         ];
     }
 }

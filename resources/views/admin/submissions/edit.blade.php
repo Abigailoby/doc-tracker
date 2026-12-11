@@ -91,7 +91,7 @@
                     <label for="reply_file" class="block text-sm font-medium text-slate-700 mb-1">Upload / Ganti Berkas Balasan</label>
                     <input type="file" id="reply_file" name="reply_file" accept=".pdf,.doc,.docx,.jpg,.png"
                            class="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-slate-300 rounded-lg p-1.5">
-                    <p class="text-xs text-slate-400 mt-1">Opsional. PDF/DOC/DOCX/JPG/PNG (Maks 5 MB).</p>
+                    <p class="text-xs text-slate-400 mt-1">Opsional. PDF/DOC/DOCX/JPG/PNG (Maks 30 MB).</p>
                 </div>
             </div>
 

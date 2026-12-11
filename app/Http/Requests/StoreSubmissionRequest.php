@@ -27,8 +27,8 @@ class StoreSubmissionRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', Rule::in(Submission::CATEGORIES)],
             'description' => ['nullable', 'string', 'max:2000'],
-            // Maksimal 5MB (5120 KB), hanya format dokumen/gambar yang diizinkan
-            'applicant_file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:5120'],
+            // Maksimal 30MB (30720 KB), hanya format dokumen/gambar yang diizinkan
+            'applicant_file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,png', 'max:30720'],
         ];
 
         // Jika dibuat oleh admin, wajib memilih user pengaju pemilik berkas
@@ -53,7 +53,7 @@ class StoreSubmissionRequest extends FormRequest
             'category.in' => 'Kategori yang dipilih tidak valid.',
             'applicant_file.required' => 'Berkas pengajuan wajib diunggah.',
             'applicant_file.mimes' => 'Format berkas harus berupa PDF, DOC, DOCX, JPG, atau PNG.',
-            'applicant_file.max' => 'Ukuran berkas maksimal adalah 5 MB.',
+            'applicant_file.max' => 'Ukuran berkas maksimal adalah 30 MB.',
         ];
     }
 }
