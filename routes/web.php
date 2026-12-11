@@ -13,7 +13,10 @@ Route::get('/', function () {
         return redirect()->route('login');
     }
 
-    return Auth::user()->isAdmin()
+    /** @var \App\Models\User $user */
+    $user = Auth::user();
+
+    return $user->isAdmin()
         ? redirect()->route('admin.submissions.index')
         : redirect()->route('applicant.submissions.index');
 });
