@@ -45,8 +45,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Hanya buat data dummy pengajuan jika tabel submissions masih kosong
-        //    agar tidak menduplikasi data saat `php artisan db:seed` dijalankan ulang.
+        /*
+        // 2. Data dummy pengajuan dinonaktifkan sementara (dikomentari)
+        //    karena pengujian dokumen akan dilakukan secara manual.
+        //    Hapus komentar blok ini jika ingin mengisi data dummy otomatis.
         if (Submission::count() > 0) {
             return;
         }
@@ -161,5 +163,6 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+        */
     }
 }
