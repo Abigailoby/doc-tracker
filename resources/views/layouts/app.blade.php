@@ -8,7 +8,8 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col">
 
-    {{-- Navbar --}}
+    {{-- Navbar (disembunyikan di halaman login & register agar tampilan lebih bersih) --}}
+    @unless(request()->routeIs('login', 'register'))
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -66,6 +67,7 @@
             </div>
         </div>
     </header>
+    @endunless
 
     {{-- Konten Utama --}}
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
