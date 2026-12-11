@@ -54,12 +54,15 @@ class SubmissionFileController extends Controller
             'Anda tidak memiliki izin untuk mengunduh berkas ini.'
         );
 
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('public');
+
         abort_if(
-            empty($path) || ! Storage::disk('public')->exists($path),
+            empty($path) || ! $disk->exists($path),
             404,
             'Berkas tidak ditemukan di penyimpanan.'
         );
 
-        return Storage::disk('public')->download($path, $originalName ?? basename($path));
+        return $disk->download($path, $originalName ?? basename($path));
     }
 }
