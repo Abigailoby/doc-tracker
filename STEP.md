@@ -156,7 +156,8 @@ Edit 3 file di `app/Models/`:
    - `edit` & `update`: ubah data, `status`, `admin_note`, upload/ganti `reply_file` (hapus file lama jika diganti), dan catat log baru ke `submission_logs`.
    - `destroy`: hapus file fisik `applicant_file_path` dan `reply_file_path` dari `Storage::disk('public')`, lalu hapus record.
 5. **`app/Http/Controllers/SubmissionFileController.php`**:
-   - `downloadApplicant` & `downloadReply`: cek otorisasi (`$user->isAdmin() || $submission->user_id === $user->id`), lalu kirim file dengan `Storage::disk('public')->download(...)`.
+   - `downloadApplicant` & `downloadReply`: cek otorisasi (`$user->isAdmin() || $submission->user_id === $user->id`), lalu kirim file dengan `$disk->download(...)`.
+   - `previewApplicant` & `previewReply`: cek otorisasi yang sama via helper `authorizeAndGetDisk()`, lalu tampilkan inline di browser dengan `response()->file($disk->path($path))`.
 
 ---
 
@@ -164,7 +165,7 @@ Edit 3 file di `app/Models/`:
 1. Atur **`routes/web.php`**:
    - `/` redirect sesuai login & role.
    - Grup `guest`: `/login`, `/register`.
-   - Grup `auth`: `/logout` + 2 route download file.
+   - Grup `auth`: `/logout` + 2 route download file + 2 route preview file (`preview-applicant` & `preview-reply`).
    - Grup `['auth', 'role:applicant']` prefix `submissions`: `index`, `create`, `store`, `show`.
    - Grup `['auth', 'role:admin']` prefix `admin`: `Route::resource('submissions', AdminSubmissionController::class)`.
 
@@ -174,7 +175,8 @@ Edit 3 file di `app/Models/`:
    ├── layouts/
    │   └── app.blade.php              (Layout utama + Tailwind CDN + Navbar + Flash Alert)
    ├── components/
-   │   └── status-badge.blade.php     (Komponen badge warna status)
+   │   ├── status-badge.blade.php     (Komponen badge warna status)
+   │   └── file-preview.blade.php     (Komponen preview PDF/gambar + tombol unduh)
    ├── auth/
    │   ├── login.blade.php
    │   └── register.blade.php
@@ -199,7 +201,7 @@ Edit 3 file di `app/Models/`:
    - **Register** akun baru -> otomatis masuk `/submissions`.
    - **Submit dokumen** -> dapat kode `DOC-YYYYMMDD-XXXX`, status `Menunggu`.
    - **Login Admin** (`admin@example.com` / `password`) -> buka **Proses / Edit** -> ubah status ke `Diterima`, isi catatan, upload berkas balasan -> simpan.
-   - **Login Pengaju** -> buka detail pengajuan -> cek timeline log bertambah & klik **Download Berkas Balasan**.
+   - **Login Pengaju** -> buka detail pengajuan -> cek timeline log bertambah, lihat **Preview Berkas**, & klik **Download Berkas Balasan**.
    - **Hapus data** dari sisi Admin -> pastikan data dan file di `storage/app/public` ikut terhapus.
 3. Jalankan test otomatis (opsional):
    ```bash
