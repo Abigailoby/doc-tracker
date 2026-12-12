@@ -57,6 +57,7 @@ class DocumentTrackingFlowTest extends TestCase
         $this->actingAs($otherApplicant);
         $this->get(route('applicant.submissions.show', $submission))->assertForbidden();
         $this->get(route('submissions.download.applicant', $submission))->assertForbidden();
+        $this->get(route('submissions.preview.applicant', $submission))->assertForbidden();
 
         // Logout
         $this->post('/logout')->assertRedirect(route('login'));
@@ -106,6 +107,8 @@ class DocumentTrackingFlowTest extends TestCase
             ->assertSee('Download Berkas Balasan');
         $this->get(route('submissions.download.applicant', $submission))->assertOk();
         $this->get(route('submissions.download.reply', $submission))->assertOk();
+        $this->get(route('submissions.preview.applicant', $submission))->assertOk();
+        $this->get(route('submissions.preview.reply', $submission))->assertOk();
 
         // 7. Admin menghapus pengajuan -> record & kedua file fisik ikut terhapus
         $this->actingAs($admin);

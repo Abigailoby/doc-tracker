@@ -60,6 +60,24 @@
                 @endif
             </div>
         </div>
+
+        {{-- Preview Berkas Pengajuan --}}
+        <x-file-preview
+            :fileName="$submission->applicant_file_name"
+            :previewUrl="route('submissions.preview.applicant', $submission)"
+            :downloadUrl="route('submissions.download.applicant', $submission)"
+            label="Preview Berkas Pengajuan"
+        />
+
+        {{-- Preview Berkas Balasan Admin (jika sudah ada) --}}
+        @if($submission->reply_file_path)
+            <x-file-preview
+                :fileName="$submission->reply_file_name"
+                :previewUrl="route('submissions.preview.reply', $submission)"
+                :downloadUrl="route('submissions.download.reply', $submission)"
+                label="Preview Berkas Balasan Admin"
+            />
+        @endif
     </div>
 
     {{-- Kolom Kanan: Timeline Riwayat Status --}}

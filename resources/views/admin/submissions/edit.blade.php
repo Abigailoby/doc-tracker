@@ -151,6 +151,22 @@
             @endif
         </div>
 
+        <x-file-preview
+            :fileName="$submission->applicant_file_name"
+            :previewUrl="route('submissions.preview.applicant', $submission)"
+            :downloadUrl="route('submissions.download.applicant', $submission)"
+            label="Preview Berkas Pengaju"
+        />
+
+        @if($submission->reply_file_path)
+            <x-file-preview
+                :fileName="$submission->reply_file_name"
+                :previewUrl="route('submissions.preview.reply', $submission)"
+                :downloadUrl="route('submissions.download.reply', $submission)"
+                label="Preview Berkas Balasan"
+            />
+        @endif
+
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <h2 class="text-base font-bold text-slate-900 mb-5">Riwayat Status</h2>
             <ol class="relative border-l-2 border-slate-200 ml-3 space-y-6">

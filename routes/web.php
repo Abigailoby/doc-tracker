@@ -37,6 +37,11 @@ Route::middleware('auth')->group(function () {
         ->name('submissions.download.applicant');
     Route::get('/submissions/{submission}/download-reply', [SubmissionFileController::class, 'downloadReply'])
         ->name('submissions.download.reply');
+
+    Route::get('/submissions/{submission}/preview-applicant', [SubmissionFileController::class, 'previewApplicant'])
+        ->name('submissions.preview.applicant');
+    Route::get('/submissions/{submission}/preview-reply', [SubmissionFileController::class, 'previewReply'])
+        ->name('submissions.preview.reply');
 });
 
 // Rute Sisi Pengaju (role: applicant)
