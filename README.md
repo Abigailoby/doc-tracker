@@ -61,6 +61,7 @@ Setiap request di Laravel mengalir berurutan seperti berikut:
 | **Edit, Update Status & Upload Balasan** | `GET /admin/submissions/{submission}/edit`, `PUT /admin/submissions/{submission}` | `auth`, `role:admin` | `UpdateSubmissionRequest` | `Admin\SubmissionController@edit`, `update` | `Submission`, `SubmissionLog` | `admin/submissions/edit.blade.php` |
 | **Hapus Pengajuan + File** | `DELETE /admin/submissions/{submission}` | `auth`, `role:admin` | — | `Admin\SubmissionController@destroy` | `Submission` | Tombol Hapus di `admin/submissions/index` & `edit` |
 | **Download File Aman** | `GET /submissions/{submission}/download-applicant`, `download-reply` | `auth` | — (cek admin atau pemilik) | `SubmissionFileController@downloadApplicant`, `downloadReply` | `Submission` | Link di `applicant/show` & `admin/edit` |
+| **Preview File Aman (Branch `feature/document-preview`)** | `GET /submissions/{submission}/preview-applicant`, `preview-reply` | `auth` | — (cek admin atau pemilik) | `SubmissionFileController@previewApplicant`, `previewReply` | `Submission` | Komponen `components/file-preview.blade.php` |
 
 ---
 
@@ -102,3 +103,17 @@ Urutan paling aman dan tidak membingungkan saat membangun ulang dari awal tanpa 
    Buat `UpdateSubmissionRequest`, lalu `Admin\SubmissionController` (`index` dengan kartu ringkasan status, `create`, `store`, `edit`, `update` + catat `SubmissionLog`, `destroy` + hapus file fisik).
 7. **Verifikasi Manual / Test (5 menit):**
    Uji alur: Register -> Submit -> Login Admin -> Update Status + Upload Balasan -> Download di sisi Pengaju -> Hapus Data.
+
+---
+
+## 5. Perubahan pada Branch `feature/document-preview`
+
+Branch `feature/document-preview` menambahkan fitur **preview dokumen inline** (untuk PDF dan gambar JPG/PNG) di atas branch `main` tanpa mengubah alur inti ujian:
+
+1. **`routes/web.php`:** Menambah route `submissions.preview.applicant` dan `submissions.preview.reply` di dalam grup `middleware('auth')`.
+2. **`app/Http/Controllers/SubmissionFileController.php`:**
+   - Menambah `previewApplicant()` dan `previewReply()` menggunakan `response()->file($disk->path($path))` (header `inline`).
+   - Memusatkan pengecekan otorisasi (admin atau pemilik berkas) dan keberadaan file di helper `authorizeAndGetDisk()`.
+3. **`resources/views/components/file-preview.blade.php`:** Komponen Blade baru yang otomatis menampilkan `<img>` (untuk JPG/PNG), `<iframe>` (untuk PDF), tombol **Buka di Tab Baru**, serta pesan fallback untuk `.doc`/`.docx`.
+4. **`resources/views/applicant/submissions/show.blade.php` & `resources/views/admin/submissions/edit.blade.php`:** Memasang `<x-file-preview />` untuk berkas pengaju dan berkas balasan admin (jika sudah diunggah).
+5. **`tests/Feature/DocumentTrackingFlowTest.php`:** Menambah pengujian akses (`200 OK` untuk pemilik/admin dan `403` untuk user lain) pada endpoint preview.
